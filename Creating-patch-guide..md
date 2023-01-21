@@ -1,5 +1,6 @@
 Basically, creating a compatible image is reverse engineering. 
 It's not easy to find another guide. Components written in the same language are good references.
+
 First of all, below is how I use it.
 
 1. First, find the list of components you need.
