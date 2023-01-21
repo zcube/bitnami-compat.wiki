@@ -1,3 +1,4 @@
+### Basic guide
 Basically, creating a compatible image is reverse engineering. 
 It's not easy to find another guide. Components written in the same language are good references.
 
@@ -33,6 +34,7 @@ First of all, below is how I use it.
 
   cat patches/wordpress/6/docker/Dockerfile.from
   ```
+  # Dockerfile.from = One stage in a multistage build of a Dockerfile.
   FROM alpine:3.12.0 as wordpress
   
   COPY --from=bitnami/wordpress:{{{VERSION}}} /opt/bitnami/wordpress/ /opt/bitnami/wordpress/
@@ -41,6 +43,7 @@ First of all, below is how I use it.
 
   cat patches/wordpress/6/docker/Dockerfile.install
   ```
+  # Dockerfile.install = Dockerfile content to be embedded in main stage
   COPY --from=wordpress /opt/bitnami/ /opt/bitnami/
   ```
 
@@ -49,8 +52,10 @@ First of all, below is how I use it.
   ```
   go run main.go makeDirs --app=matomo
   
+  # Dockerfile.from = One stage in a multistage build of a Dockerfile.
   vi patches/matomo/4/docker/Dockerfile.from
   ... something
+  # Dockerfile.install = Dockerfile content to be embedded in main stage
   vi patches/matomo/4/docker/Dockerfile.install
   ... something
   ```
@@ -65,3 +70,19 @@ First of all, below is how I use it.
 8. Complete
 
 I hope this guide is helpful. 
+
+
+----
+
+### Samples by language
+* PHP ( Possibility to work by simply copying the component directory. )
+  * https://github.com/ZCube/bitnami-compat/tree/main/patches/wordpress/6
+* Java ( Possibility to work by simply copying the component directory. )
+  * https://github.com/ZCube/bitnami-compat/tree/main/patches/zookeeper/3.8
+* Golang ( Build or copy from docker image)
+  * https://github.com/ZCube/bitnami-compat/tree/main/patches/external-dns/0
+  * https://github.com/ZCube/bitnami-compat/tree/main/patches/minio/2023
+* APT ( Basically refer to the Dockerfile of the official image )
+  * https://github.com/ZCube/bitnami-compat/tree/main/patches/mongodb/4.4
+  * https://github.com/ZCube/bitnami-compat/tree/main/patches/mariadb/10.8
+  * https://github.com/ZCube/bitnami-compat/tree/main/patches/postgresql/15
