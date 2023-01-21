@@ -19,7 +19,7 @@ First of all, below is how I use it.
 
 3. Identify the required language
 
-  php
+  * php ( from https://github.com/matomo-org/matomo )
 
 4. Check bitnami docker image.
 
@@ -27,6 +27,8 @@ First of all, below is how I use it.
   docker run --rm -ti bitnami/matomo /bin/bash -c "ls -al /opt/bitnami"
   docker run --rm -ti bitnami/matomo /bin/bash -c "find /opt/bitnami/matomo"
   ```
+  * Basically, you need to prepare all executable files in /opt/bitnami/{{component}/bin
+  * Other files in /opt/bitnami/{{component} also need to be prepared in some cases, refer to the component related guide.
 
 5. References other components that use the same language.
 
