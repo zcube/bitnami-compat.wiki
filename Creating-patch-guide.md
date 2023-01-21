@@ -32,7 +32,7 @@ First of all, below is how I use it.
 
 5. References other components that use the same language.
 
-  wordpress
+  * wordpress
 
   cat patches/wordpress/6/docker/Dockerfile.from
   ```
