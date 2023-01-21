@@ -3,9 +3,11 @@ It's not easy to find another guide. Components written in the same language are
 First of all, below is how I use it.
 
 1. First, find the list of components you need.
+
 https://github.com/bitnami/containers/blob/main/bitnami/matomo/4/debian-11/prebuildfs/opt/bitnami/.bitnami_components.json
 
 2. Find a list of components that need to be worked on.
+
 ```
 go run main.go list --app=matomo
 * [ ] matomo:4.13.1
@@ -14,15 +16,18 @@ go run main.go list --app=matomo
 You only need one matomo component.
 
 3. Identify the required language
+
 php
 
 4. Check bitnami docker image.
+
 ```
 docker run --rm -ti bitnami/matomo /bin/bash -c "ls -al /opt/bitnami"
 docker run --rm -ti bitnami/matomo /bin/bash -c "find /opt/bitnami/matomo"
 ```
 
 5. References other components that use the same language.
+
 wordpress
 
 cat patches/wordpress/6/docker/Dockerfile.from
@@ -50,6 +55,7 @@ vi patches/matomo/4/docker/Dockerfile.install
 ```
 
 7. Testing. 6 on failure
+
 ```
 
 go run main.go generate --app=matomo
